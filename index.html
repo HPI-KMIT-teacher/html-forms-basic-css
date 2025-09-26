@@ -72,6 +72,197 @@
               </select>
             </div>
           </fieldset>
+          <!-- параметри експерименту -->
+          <fieldset class="experiment-params">
+            <legend>⚙️ Параметри експерименту</legend>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="experiment-date">Дата експерименту</label>
+                <input
+                  type="date"
+                  id="experiment-date"
+                  name="experiment-date"
+                  required
+                />
+              </div>
+              <div class="form-group">
+                <label for="experiment-time">Час початку</label>
+                <input
+                  type="time"
+                  name="experiment-time"
+                  id="experiment-time"
+                  required
+                />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="material-type">Тип матеріалу:</label>
+              <select id="material-type" name="material-type" required>
+                <option value="">Оберіть матеріал</option>
+                <option value="steel">🔩 Сталь</option>
+                <option value="aluminum">🔧 Алюміній</option>
+                <option value="composite">🧬 Композит</option>
+                <option value="ceramic">🏺 Кераміка</option>
+                <option value="polymer">🧪 Полімер</option>
+              </select>
+            </div>
+            <div class="test-type-group">
+              <label>Тип тестування:</label>
+              <div class="radio-group">
+                <input
+                  type="radio"
+                  id="tension"
+                  name="test-type"
+                  value="tension"
+                  required
+                />
+                <label for="tension">Розтяг</label>
+                <input
+                  type="radio"
+                  id="compression"
+                  name="test-type"
+                  value="compression"
+                  required
+                />
+                <label for="compression">Стиск</label>
+                <input
+                  type="radio"
+                  id="bending"
+                  name="test-type"
+                  value="bending"
+                  required
+                />
+                <label for="bending">Згині</label>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="temperature">Температура (°C):</label>
+                <input
+                  type="number"
+                  id="temperature"
+                  name="temperature"
+                  min="-200"
+                  max="1500"
+                  value="20"
+                  step="0.1"
+                />
+              </div>
+              <div class="form-group">
+                <label for="max-load">Макс. навантаження (кН):</label>
+                <input
+                  type="number"
+                  id="max-load"
+                  name="max-load"
+                  min="0"
+                  max="1000"
+                  value="100"
+                  step="0.1"
+                />
+              </div>
+              <div class="form-group">
+                <label for="load-speed"
+                  >Швидкість навантаження:<br />
+                  <span id="speed-value">1.0</span> кН/с</label
+                >
+                <input
+                  type="range"
+                  name="load-speed"
+                  id="load-speed"
+                  min="0.1"
+                  max="10"
+                  value="1"
+                  step="0.1"
+                  class="range-slider"
+                />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="sample-file">Завантажити файл зразка:</label>
+              <input
+                type="file"
+                id="sample-file"
+                name="sample-file"
+                accept=".pdf,.doc,.docx,.jpg,.png"
+                class="file-input"
+              />
+            </div>
+          </fieldset>
+          <fieldset class="system-status">
+            <legend>📊 Поточний стан системи</legend>
+            <div class="status-grid">
+              <div class="status-item">
+                <label>Статус системи:</label>
+                <input
+                  type="text"
+                  value="Готова до роботи"
+                  readonly
+                  class="status-ready"
+                />
+              </div>
+
+              <div class="status-item">
+                <label>Навантаження:</label>
+                <input type="text" value="0.0 кН" readonly />
+              </div>
+
+              <div class="status-item">
+                <label>Температура:</label>
+                <input type="text" value="20.0 °C" readonly />
+              </div>
+
+              <div class="status-item">
+                <label>Деформація:</label>
+                <input type="text" value="0.0 %" readonly />
+              </div>
+            </div>
+
+            <div class="indicators-group">
+              <label class="group-label">Індикатори безпеки:</label>
+              <div class="checkbox-group">
+                <input type="checkbox" id="temp-ok" disabled checked />
+                <label for="temp-ok">Температурний режим</label>
+
+                <input type="checkbox" id="pressure-ok" disabled checked />
+                <label for="pressure-ok">Тиск гідросистеми</label>
+
+                <input type="checkbox" id="safety-ok" disabled checked />
+                <label for="safety-ok">Захисне ограждження</label>
+
+                <input type="checkbox" id="emergency" disabled />
+                <label for="emergency">Аварійна зупинка</label>
+              </div>
+            </div>
+          </fieldset>
+          <fieldset class="process-control">
+            <legend>🎮 Керування процесом</legend>
+            <div class="control-buttons">
+              <button type="button" id="start-test" class="btn btn-primary">
+                ▶️ Розпочати тест
+              </button>
+              <button
+                type="button"
+                id="pause-test"
+                class="btn btn-secondary"
+                disabled
+              >
+                ⏸️ Пауза
+              </button>
+
+              <button
+                type="button"
+                id="stop-test"
+                class="btn btn-warning"
+                disabled
+              >
+                ⏹️ Зупинити
+              </button>
+
+              <button type="button" id="emergency-stop" class="btn btn-danger">
+                🚨 АВАРІЙНА ЗУПИНКА
+              </button>
+            </div>
+          </fieldset>
         </form>
       </main>
       <!-- <p class="test-content">
@@ -80,5 +271,13 @@
         ipsum voluptas, quo eaque sunt autem eligendi. Debitis quidem illum id.
       </p> -->
     </div>
+    <script>
+      const rangeSlider = document.getElementById('load-speed');
+      const speedValue = document.getElementById('speed-value');
+
+      rangeSlider.addEventListener('input', function () {
+        speedValue.textContent = this.value;
+      });
+    </script>
   </body>
 </html>

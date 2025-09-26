@@ -75,6 +75,131 @@ legend {
   margin-bottom: 16px;
 }
 
+.test-type-group {
+  margin-bottom: 16px;
+  margin-top: 16px;
+}
+
+label {
+  display: block;
+  font-weight: 500;
+  margin-bottom: 4px;
+  /* color: #333; */
+}
+
+input,
+select {
+  width: 100%;
+  padding: 10px;
+  border: 2px solid #ddd;
+  border-radius: 5px;
+  font-size: 16px;
+  color: #333333c0;
+}
+
+input:hover,
+select:hover {
+  outline: none;
+  border-color: #667eeab6;
+}
+
+input:focus,
+select:focus {
+  outline: none;
+  border-color: #667eea;
+}
+
+.radio-group {
+  display: flex;
+  /* flex-wrap: wrap; */
+  gap: 15px;
+  margin-top: 8px;
+}
+
+.range-slider {
+  width: 100%;
+  height: 6px;
+  border-radius: 5px;
+  background: #ddd;
+  outline: none;
+  border: none;
+}
+
+.file-input {
+  padding: 15px;
+  border: 2px dashed #ddd;
+  background: #f8f9fa;
+  cursor: pointer;
+}
+
+input[readonly] {
+  background-color: #f8f9fa;
+  color: #666;
+  cursor: not-allowed;
+}
+
+input[readonly]:hover {
+  outline: none;
+  border: 2px solid #ddd;
+}
+
+/* buttons */
+
+.control-buttons {
+  display: flex;
+  gap: 6px;
+  justify-content: space-evenly;
+}
+
+.btn {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 5px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background-color 1s ease;
+}
+
+.btn:hover {
+  opacity: 0.9;
+}
+
+.btn-primary {
+  background-color: #667eea;
+  color: white;
+}
+
+.btn-primary:hover {
+  background-color: #5a6fd8;
+}
+
+.btn-secondary {
+  background-color: #6c757d;
+  color: white;
+}
+
+.btn-secondary:hover {
+  background-color: #5a6268;
+}
+
+.btn-warning {
+  background-color: #ffc107;
+  color: #333;
+}
+
+.btn-warning:hover {
+  background-color: #e0a800;
+}
+
+.btn-danger {
+  background-color: #dc3545;
+  color: white;
+}
+
+.btn-danger:hover {
+  background-color: #c82333;
+}
+
 /* .test-content {
   background-color: white;
 } */
