@@ -262,7 +262,97 @@
                 🚨 АВАРІЙНА ЗУПИНКА
               </button>
             </div>
+            div class="additional-options">
+              <div class="checkbox-group">
+                <input type="checkbox" id="auto-save" checked />
+                <label for="auto-save">Автозбереження результатів</label>
+
+                <input type="checkbox" id="notifications" />
+                <label for="notifications">Push-сповіщення</label>
+
+                <input type="checkbox" id="video-record" />
+                <label for="video-record">Відеозапис експерименту</label>
+              </div>
+            </div>
           </fieldset>
+          <!-- Результати -->
+          <fieldset class="results-section">
+            <legend>📈 Результати експерименту</legend>
+
+            <div class="results-grid">
+              <div class="result-item">
+                <label>Максимальне напруження:</label>
+                <input
+                  type="text"
+                  readonly
+                  placeholder="Результат з'явиться після тесту"
+                />
+              </div>
+
+              <div class="result-item">
+                <label>Модуль пружності:</label>
+                <input
+                  type="text"
+                  readonly
+                  placeholder="Розрахується автоматично"
+                />
+              </div>
+
+              <div class="result-item">
+                <label>Межа текучості:</label>
+                <input
+                  type="text"
+                  readonly
+                  placeholder="Визначиться за графіком"
+                />
+              </div>
+            </div>
+
+            <div class="export-buttons">
+              <button type="button" class="btn btn-outline">
+                📊 Експорт CSV
+              </button>
+              <button type="button" class="btn btn-outline">📄 Звіт PDF</button>
+              <button type="button" class="btn btn-outline">
+                💾 Зберегти проект
+              </button>
+            </div>
+          </fieldset>
+
+          <!-- Коментарі -->
+          <fieldset class="comments-section">
+            <legend>💬 Коментарі та примітки</legend>
+
+            <div class="form-group">
+              <label for="experiment-comments"
+                >Коментарі до експерименту:</label
+              >
+              <textarea
+                id="experiment-comments"
+                name="experiment-comments"
+                rows="4"
+                placeholder="Опишіть особливості експерименту, спостереження, проблеми тощо..."
+              ></textarea>
+            </div>
+
+            <div class="form-group">
+              <label for="conclusions">Висновки:</label>
+              <textarea
+                id="conclusions"
+                name="conclusions"
+                rows="3"
+                placeholder="Підсумкові висновки за результатами тестування..."
+              ></textarea>
+            </div>
+          </fieldset>
+
+          <!-- Кнопки форми -->
+          <div class="form-actions">
+            <button type="submit" class="btn btn-success">
+              ✅ Зберегти всі дані
+            </button>
+            <button type="reset" class="btn btn-light">🔄 Скинути форму</button>
+          </div>
         </form>
       </main>
       <!-- <p class="test-content">
